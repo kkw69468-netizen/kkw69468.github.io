@@ -1,0 +1,34 @@
+{
+  "fruits": [
+    {
+      "id": "F001",
+      "name": "Apple",
+      "price": 1200,
+      "img": "https://picsum.photos/seed/apple/300/200",
+      "category": "fruit"
+    },
+    {
+      "id": "F002",
+      "name": "Banana",
+      "price": 900,
+      "img": "https://picsum.photos/seed/banana/300/200",
+      "category": "fruit"
+    }
+  ],
+  "shoes": [
+    {
+      "id": "S001",
+      "name": "Runner 1",
+      "price": 59000,
+      "img": "https://picsum.photos/seed/shoe1/300/200",
+      "category": "shoes"
+    },
+    {
+      "id": "S002",
+      "name": "Runner 2",
+      "price": 69000,
+      "img": "https://picsum.photos/seed/shoe2/300/200",
+      "category": "shoes"
+    }
+  ]
+}

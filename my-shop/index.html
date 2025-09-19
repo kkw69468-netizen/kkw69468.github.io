@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>my Shop</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>🛍️ my Shop</h1>
+    <nav>
+      <input id="q" type="search" placeholder="검색 (상품명)">
+      <select id="cat">
+        <option value="">전체</option>
+        <option value="fruit">Fruits</option>
+        <option value="shoes">Shoes</option>
+      </select>
+      <span id="cart">🧺 0</span>
+    </nav>
+  </header>
+  <main class="grid" id="grid"></main>
+  <script>
+  async function load(){
+    const res = await fetch('data/products.json');
+    const data = await res.json();
+    const grid = document.getElementById('grid');
+    const q = document.getElementById('q');
+    const cat = document.getElementById('cat');
+    const state = {q:'',cat:''};
+    const render = ()=>{
+      const all = [...data.fruits, ...data.shoes];
+      const filtered = all.filter(p=>{
+        const byQ = state.q==='' || p.name.toLowerCase().includes(state.q);
+        const byC = state.cat==='' || p.category===state.cat;
+        return byQ && byC;
+      });
+      grid.innerHTML = filtered.map(p=>`<article class="card">
+        <img src="${p.img}" alt="${p.name}">
+        <h3>${p.name}</h3>
+        <p class="price">${p.price.toLocaleString()}원</p>
+        <button data-id="${p.id}">담기</button>
+      </article>`).join('');
+      grid.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+        const cnt = document.getElementById('cart');
+        const n = parseInt(cnt.dataset.n||'0')+1;
+        cnt.dataset.n = n; cnt.textContent = '🧺 '+n;
+      });
+    };
+    q.oninput = (e)=>{ state.q = e.target.value.toLowerCase(); render(); };
+    cat.onchange = (e)=>{ state.cat = e.target.value; render(); };
+    render();
+  }
+  load();
+  </script>
+</body>
+</html>
